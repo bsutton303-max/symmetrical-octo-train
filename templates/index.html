@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Advisor Intelligence Briefing</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__content">
+        <h1>Advisor Intelligence Briefing</h1>
+        <p>Create a research-backed go-to-market strategy for your ideal clients in seconds.</p>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card">
+        <h2>Tell us about your firm</h2>
+        <form method="post" class="form-grid">
+          <label>
+            Ideal Client Persona
+            <input type="text" name="ideal_client" placeholder="e.g., tech executives with $5M+ net worth" required value="{{ profile.ideal_client if profile else '' }}">
+          </label>
+
+          <label>
+            Primary Location
+            <input type="text" name="location" placeholder="City, State" required value="{{ profile.location if profile else '' }}">
+          </label>
+
+          <label>
+            Team Size
+            <input type="text" name="team_size" placeholder="e.g., 8 advisors" required value="{{ profile.team_size if profile else '' }}">
+          </label>
+
+          <label>
+            Assets Under Management (AUM)
+            <input type="text" name="aum" placeholder="$750M" required value="{{ profile.assets_under_management if profile else '' }}">
+          </label>
+
+          <label>
+            Current Website
+            <input type="url" name="website" placeholder="https://" value="{{ profile.website if profile else '' }}">
+          </label>
+
+          <label class="wide">
+            Areas of Focus
+            <input type="text" name="focus_areas" placeholder="Separate with commas, e.g., tax planning, liquidity events" value="{{ ', '.join(profile.focus_areas) if profile else '' }}">
+          </label>
+
+          <label class="wide">
+            Value Proposition
+            <textarea name="value_proposition" rows="3" placeholder="Describe what sets your firm apart" required>{{ profile.value_proposition if profile else '' }}</textarea>
+          </label>
+
+          <div class="wide submit-row">
+            <button type="submit">Generate Research Report</button>
+          </div>
+        </form>
+      </section>
+
+      {% if report %}
+      <section class="card report">
+        <h2>Advisor Research Report</h2>
+        <p class="report__summary">{{ report.executive_summary }}</p>
+        {% for section in report.sections %}
+        <article class="report__section">
+          {{ section | safe }}
+        </article>
+        {% endfor %}
+      </section>
+      {% endif %}
+    </main>
+
+    <footer class="footer">
+      <small>&copy; {{ current_year }} Advisory Intelligence Lab</small>
+    </footer>
+  </body>
+</html>
